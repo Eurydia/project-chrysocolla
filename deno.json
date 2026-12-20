@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "types": ["./src/types/browser.d.ts"]
+  },
+  "tasks": {
+    "build": "deno bundle --check --platform=browser --format=iife --minify --outdir=dist src/background/background.ts src/content/content.ts src/popup/popup.ts"
+  },
+  "imports": {
+    "#/": "./src/",
+    "idb": "npm:idb@8.0.4",
+    "web-ext": "npm:web-ext@^10.8.0",
+    "zod": "npm:zod@4.6.0"
+  }
+}

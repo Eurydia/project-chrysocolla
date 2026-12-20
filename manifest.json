@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Channel Blocker",
+  "version": "1.0.1",
+  "description": "Hide videos from channels you block on YouTube.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "youtube-channel-blocker@project-chrysocolla.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "alarms"
+  ],
+  "background": {
+    "scripts": [
+      "dist/background/background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "dist/content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Blocked YouTube channels",
+    "default_popup": "src/popup/popup.html"
+  }
+}
